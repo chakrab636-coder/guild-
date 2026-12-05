@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>chakra bohara &amp; Thakali Ghar | Dhangadhi, Kailali</title>
+  <style>
+    /* --- RESET & VARIABLES --- */
+    :root {
+      --primary: #b83227;       /* Warm Crimson Red */
+      --primary-dark: #8e2219;
+      --accent: #e67e22;        /* Spiced Amber */
+      --whatsapp: #25D366;      /* WhatsApp Green */
+      --whatsapp-dark: #1ebe57;
+      --bg-light: #fdfbf7;      /* Warm Off-White */
+      --text-dark: #2c3e50;
+      --text-muted: #666666;
+      --white: #ffffff;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding-bottom: 70px; /* Space for floating WhatsApp button */
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* --- HEADER & NAVIGATION --- */
+    header {
+      background-color: var(--white);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      background: linear-gradient(rgba(25, 20, 20, 0.72), rgba(25, 20, 20, 0.78)),
+                  url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #111;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 26px;
+      color: #eeeeee;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: var(--white);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-dark);
+    }
+
+    .btn-outline {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border: 1.5px solid var(--white);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--white);
+      color: var(--text-dark);
+    }
+
+    /* --- CONTAINER & SECTIONS --- */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-title h2 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* --- MENU GRID --- */
+    .menu-category {
+      margin-bottom: 34px;
+    }
+
+    .category-heading {
+      font-size: 1.25rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-card {
+      background: var(--white);
+      padding: 18px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 4px solid var(--primary);
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .dish-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .dish-price {
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .dish-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .order-item-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #128C7E;
+      display: inline-block;
+    }
+
+    .order-item-link:hover {
+      text-decoration: underline;
+    }
+
+    /* --- INFO & GOOGLE MAPS SECTION --- */
+    .location-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 24px;
+      background: var(--white);
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-list {
+      list-style: none;
+    }
+
+    .info-list li {
+      margin-bottom: 16px;
+    }
+
+    .info-label {
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+    }
+
+    .payment-badges {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: #eef2f7;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .map-frame {
+      width: 100%;
+      min-height: 280px;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      background: #222;
+      color: #bbb;
+      font-size: 0.88rem;
+    }
+
+    /* --- FLOATING WHATSAPP BUTTON --- */
+    .floating-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--whatsapp);
+      color: var(--white);
+      padding: 13px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .floating-wa:hover {
+      background-color: var(--whatsapp-dark);
+    }
+
+    /* --- MOBILE RESPONSIVENESS --- */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .location-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 14px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Dhangadhi <span>Thakali</span></a>
+      <nav class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#location">Location</a>
+        <a href="tel:+9779813106041">Call Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <span class="hero-badge">Dhangadhi, Kailali • Open Daily 7:00 AM – 10:00 PM</span>
+    <h1>Fresh Dal Bhat, Momos &amp; Local Khaja in Dhangadhi</h1>
+    <p>Serving hot Nepali meals, juicy jhol momos, and evening sekuwa near Chauraha, Dhangadhi. Dine in or order directly via WhatsApp.</p>
+    <div class="btn-group">
+      <a href="https://wa.me/9779813106041?text=Namaste!%20I%20would%20like%20to%20place%20an%20order%20from%20Dhangadhi." target="_blank" class="btn btn-whatsapp">
+        Order on WhatsApp
+      </a>
+      <a href="#menu" class="btn btn-outline">View Full Menu</a>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <main id="menu" class="container">
+    <div class="section-title">
+      <h2>Our Popular Menu</h2>
+      <p>Prepared fresh daily • Tap any item to order on WhatsApp</p>
+    </div>
+
+    <!-- Category 1: Dal Bhat & Khana Sets -->
+    <div class="menu-category">
+      <h3 class="category-heading">Dal Bhat &amp; Khana Sets</h3>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div>
+            <div class="menu-header">
+              <span class="dish-name">Veg Khana Set</span>
+              <span class="dish-price">Rs. 230</span>
+            </div>
+            <p class="dish-desc">Steamed rice, mixed lentil dal, seasonal green saag, aloo tarkari, papad &amp; fresh tomato achar.</p>
+          </div>
+          <a class="order-item-link" href="https://wa.me/9779813106041?text=Namaste!%20I%20want%20to%20order:%20Veg%20Khana%20Set%20(Rs.%20230)" target="_blank">Order This -&gt;</a>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <div class="menu-header">
+              <span class="dish-name">Local Chicken Khana Set</span>
+              <span class="dish-price">Rs. 360</span>
+            </div>
+            <p class="dish-desc">Steamed rice, flavorful dal, green vegetables, spicy local chicken curry &amp; homemade chutney.</p>
+          </div>
+          <a class="order-item-link" href="https://wa.me/9779813106041?text=Namaste!%20I%20want%20to%20order:%20Local%20Chicken%20Khana%20Set%20(Rs.%20360)" target="_blank">Order This -&gt;</a>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <div class="menu-header">
+              <span class="dish-name">Mutton Special Khana Set</span>
+              <span class="dish-price">Rs. 460</span>
+            </div>
+            <p class="dish-desc">Hearty khasi ko masu served with rice, dal, saag, crispy papad &amp; traditional pickles.</p>
+          </div>
+          <a class="order-item-link" href="https://wa.me/9779813106041?text=Namaste!%20I%20want%20to%20order:%20Mutton%20Special%20Khana%20Set%20(Rs.%20460)" target="_blank">Order This -&gt;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category 2: Momos & Snacks -->
+    <div class="menu-category">
+      <h3 class="category-heading">Momos &amp; Evening Khaja</h3>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div>
+            <div class="menu-header">
+              <span class="dish-name">Chicken Jhol Momo (10 pcs)</span>
+              <span class="dish-price">Rs. 180</span>
+            </div>
+            <p class="dish-desc">Steamed chicken momos served in warm, tangy sesame and roasted tomato jhol achar.</p>
+          </div>
+          <a class="order-item-link" href="https://wa.me/9779813106041?text=Namaste!%20I%20want%20to%20order:%20Chicken%20Jhol%20Momo%20(Rs.%20180)" target="_blank">Order This -&gt;</a>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <div class="menu-header">
+              <span class="dish-name">Veg Steam Momo (10 pcs)</span>
+              <span class="dish-price">Rs. 150</span>
+            </div>
+            <p class="dish-desc">Fresh vegetable-stuffed dumplings paired with spicy tomato and chili dipping sauce.</p>
+          </div>
+          <a class="order-item-link" href="https://wa.me/9779813106041?text=Namaste!%20I%20want%20to%20order:%20Veg%20Steam%20Momo%20(Rs.%20150)" target="_blank">Order This -&gt;</a>
+        </div>
+
+        <div class="menu-card">
+          <div>
+            <div class="menu-header">
+              <span class="dish-name">Chicken Sekuwa &amp; Chiura</span>
+              <span class="dish-price">Rs. 260</span>
+            </div>
+            <p class="dish-desc">Grilled spiced chicken skewers served with chiura, roasted bhatmas &amp; fresh salad.</p>
+          </div>
+          <a class="order-item-link" href="https://wa.me/9779813106041?text=Namaste!%20I%20want%20to%20order:%20Chicken%20Sekuwa%20%26%20Chiura%20(Rs.%20260)" target="_blank">Order This -&gt;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- LOCATION & GOOGLE MAPS SECTION -->
+  <section id="location" class="container" style="padding-top: 10px;">
+    <div class="section-title">
+      <h2>Find Us in Dhangadhi</h2>
+      <p>Dine-in, takeaway, and local delivery across Dhangadhi Sub-Metropolitan City</p>
+    </div>
+
+    <div class="location-wrapper">
+      <div>
+        <ul class="info-list">
+          <li>
+            <span class="info-label">Address</span>
+            Main Road, Near Chauraha, Dhangadhi, Kailali, Sudurpashchim
+          </li>
+          <li>
+            <span class="info-label">Opening Hours</span>
+            Sunday – Saturday: 7:00 AM – 10:00 PM
+          </li>
+          <li>
+            <span class="info-label">Phone &amp; WhatsApp</span>
+            <a href="tel:+9779813106041"><strong>+977 981-3106041</strong></a>
+          </li>
+          <li>
+            <span class="info-label">Accepted Payments</span>
+            <div class="payment-badges">
+              <span class="badge">Cash</span>
+              <span class="badge">eSewa</span>
+              <span class="badge">Khalti</span>
+              <span class="badge">Fonepay QR</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- GOOGLE MAPS EMBED CENTERED ON DHANGADHI, KAILALI -->
+      <div>
+        <iframe
+          class="map-frame"
+          src="https://www.google.com/maps?q=Dhangadhi,Kailali,Nepal&output=embed"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Dhangadhi Kailali Location on Google Maps">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Dhangadhi Khaja &amp; Thakali Ghar. Serving Dhangadhi, Kailali.</p>
+  </footer>
+
+  <!-- FLOATING WHATSAPP ORDER BUTTON -->
+  <a href="https://wa.me/9779813106041?text=Namaste!%20I%20would%20like%20to%20order%20food%20in%20Dhangadhi." target="_blank" class="floating-wa">
+    <span>Order on WhatsApp</span>
+  </a>
+
+</body>
+</html>
